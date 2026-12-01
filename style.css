@@ -1,0 +1,21 @@
+/*
+Theme Name: BlueNeptun
+Theme URI: https://www.blueneptun.sk
+Author: BlueNeptun s.r.o.
+Description: Téma pre lešenársku firmu BlueNeptun – tmavomodrý dizajn s úvodnou animáciou, fotogalériou podľa kategórií, blogom s bočnými widgetmi a importom celého obsahu jedným klikom (Vzhľad → BlueNeptun – inštalácia).
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: blueneptun
+Tags: dark, one-column, two-columns, right-sidebar, custom-menu, featured-images, threaded-comments, translation-ready
+GitHub Theme URI: https://github.com/GITHUB_POUZIVATEL/blueneptun
+Primary Branch: main
+*/
+
+/* Štýly témy sú v priečinku css/:
+   css/zaklad.css   – pôvodný dizajn BlueNeptun
+   css/doplnky.css  – galéria, blog, widgety, recenzie, formuláre, pätička
+   css/wordpress.css – úpravy pre WordPress (bloky, widgety, komentáre, admin lišta) */

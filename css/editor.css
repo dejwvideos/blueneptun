@@ -1,0 +1,7 @@
+/* Vzhľad v editore stránok – tmavé pozadie a farby ako na webe */
+body { background: #071221; color: #c1d2e4; font-family: Arial, "Helvetica Neue", sans-serif; line-height: 1.7; }
+h1, h2, h3 { color: #e1f1ff; }
+h3 { color: #55b6ff; }
+a { color: #55b6ff; }
+.info-box, .projekt { background: #0a1b30; border: 1px solid #183b60; padding: 20px; }
+.tlacidlo { display: inline-block; padding: 10px 24px; background: #55b6ff; color: #040912; font-weight: 700; }

@@ -1,0 +1,115 @@
+/* ==========================================================================
+   ÚPRAVY PRE WORDPRESS – menu, obsah z editora (bloky), widgety, komentáre,
+   admin lišta, stránkovanie a čitateľný text pre čítačky obrazovky.
+   ========================================================================== */
+
+/* Admin lišta nad fixnou hlavičkou */
+.admin-bar .hlavicka { top: 32px; }
+@media (max-width: 782px) { .admin-bar .hlavicka { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .hlavicka { position: absolute; } }
+
+.screen-reader-text {
+    border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px;
+    overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important;
+}
+
+/* Menu: posledná položka (Kontakt) je zvýraznená ako na pôvodnom webe */
+.menu > li:last-child > a { margin-left: 12px; color: #e8f6ff; border-color: #55b6ff60; background: #123e66; }
+.menu > li:last-child > a:hover, .menu > li:last-child > a.aktivny { background: #1b4c77; border-color: var(--modra); }
+@media (max-width: 1100px) { .menu > li:last-child > a { margin: 4px 0 0; text-align: center; } }
+.menu .sub-menu { display: none; }
+
+/* Obsah z editora (Gutenberg) */
+.bn-obsah { color: var(--text-2); }
+.bn-obsah > * + * { margin-top: 18px; }
+.bn-obsah h2, .bn-obsah h3 { color: #e1f1ff; line-height: 1.25; }
+.bn-obsah h2 { margin-top: 50px; text-align: center; font-size: clamp(26px, 3.4vw, 38px); }
+.clanok-text.bn-obsah h2 { text-align: left; font-size: 26px; margin-top: 36px; }
+.bn-obsah h3 { margin-top: 30px; font-size: 22px; color: var(--modra); }
+.bn-obsah a { color: var(--modra); text-decoration: underline; text-underline-offset: 3px; }
+.bn-obsah a.tlacidlo, .bn-obsah .wp-block-button__link { text-decoration: none; }
+.bn-obsah ul, .bn-obsah ol { padding-left: 24px; }
+.bn-obsah li + li { margin-top: 6px; }
+.bn-obsah img { height: auto; }
+.bn-obsah figure { margin-left: 0; margin-right: 0; }
+.bn-obsah figcaption, .wp-element-caption { padding: 8px 2px; font-size: 13px; color: var(--text-3); }
+.bn-obsah .has-text-align-center { text-align: center; }
+.bn-obsah .uvodny-text { margin-bottom: 30px; }
+.bn-obsah table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bn-obsah th, .bn-obsah td { padding: 10px 12px; border: 1px solid var(--ciara); text-align: left; vertical-align: top; }
+.bn-obsah th { background: #0b2947; color: #e1f1ff; }
+.bn-obsah .wp-block-table { overflow-x: auto; }
+.bn-obsah .projekty-grid, .bn-obsah .o-nas-boxy, .bn-obsah .krajiny-grid { margin-top: 26px; }
+.bn-obsah .wp-block-video video { width: 100%; height: auto; background: #000; border: 1px solid var(--ciara); }
+.bn-obsah .wp-block-file { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px; background: var(--plocha-tmava); border: 1px solid var(--ciara); }
+.bn-obsah .wp-block-file__embed { width: 100%; height: 75vh; min-height: 480px; border: 0; background: #e9eef4; }
+.bn-obsah .wp-block-file__button, .bn-obsah .wp-block-button__link {
+    display: inline-block; padding: 9px 18px; font-weight: 700; color: var(--pozadie);
+    background: linear-gradient(135deg, #73ceff, #328bea); border: 1px solid var(--modra); border-radius: 0;
+}
+.alignwide { max-width: var(--sirka); }
+.alignfull { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+.aligncenter { margin-left: auto; margin-right: auto; }
+.alignleft { float: left; margin: 6px 20px 10px 0; }
+.alignright { float: right; margin: 6px 0 10px 20px; }
+
+/* Bočný panel – štandardné widgety WordPressu */
+.widget-title { margin: 0 0 14px; text-align: left; font-size: 17px; letter-spacing: .5px; color: var(--modra); }
+.widget ul { list-style: none; padding: 0; }
+.widget li { color: #6f88a3; font-size: 14px; }
+.widget li + li { margin-top: 8px; }
+.widget .post-date { display: block; font-size: 13px; color: #6f88a3; }
+.widget select { width: 100%; padding: 9px; color: #fff; background: #040d19; border: 1px solid #36516d; }
+.hladat-form, .widget .wp-block-search__inside-wrapper { display: flex; gap: 8px; }
+.hladat-form input[type="search"], .widget .wp-block-search__input { flex: 1; min-width: 0; padding: 9px 10px; color: #fff; background: #040d19; border: 1px solid #36516d; }
+.widget .wp-block-search__button { padding: 9px 14px; color: var(--pozadie); background: var(--modra); border: 0; font-weight: 700; cursor: pointer; }
+.tagcloud, .wp-block-tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+.tagcloud a, .wp-block-tag-cloud a {
+    display: inline-block; padding: 3px 10px; font-size: 12px !important; font-weight: 700;
+    color: #bfe6ff; background: #55b6ff18; border: 1px solid #55b6ff40;
+}
+.tagcloud a:hover, .wp-block-tag-cloud a:hover { background: #55b6ff30; color: #fff; text-decoration: none; }
+.widget p { color: var(--text-2); margin-bottom: 14px; }
+
+/* Článok – navigácia a stránkovanie */
+.post-navigation .nav-links, .pagination .nav-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 26px; }
+.post-navigation a { display: block; max-width: 360px; color: #e1f1ff; }
+.post-navigation a:hover { color: var(--modra); }
+.pagination .page-numbers { display: inline-block; padding: 8px 14px; border: 1px solid var(--ciara); color: var(--text-2); }
+.pagination .page-numbers.current, .pagination a.page-numbers:hover { background: var(--modra); color: var(--pozadie); border-color: var(--modra); }
+.clanok-hlavicka .meta a { color: #8bd0ff; }
+.blog-filter-info a { color: var(--modra); text-decoration: underline; margin-left: 8px; }
+
+/* Komentáre */
+.zoznam-komentarov { list-style: none; padding: 0; }
+.zoznam-komentarov .comment { padding: 14px 0; border-bottom: 1px solid var(--ciara); }
+.zoznam-komentarov .avatar { float: left; margin-right: 12px; border-radius: 50%; }
+.comment-meta { font-size: 13px; color: #8ca4bd; }
+.comment-respond { margin-top: 20px; }
+.comment-form label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--text-2); }
+.comment-form input[type="text"], .comment-form input[type="email"], .comment-form input[type="url"], .comment-form textarea {
+    display: block; width: 100%; padding: 11px 12px; color: #fff; background: #040d19; border: 1px solid #36516d; font-size: 16px;
+}
+.comment-form p { margin-bottom: 14px; }
+.comment-form-cookies-consent { display: flex; gap: 8px; align-items: flex-start; }
+.comment-form-cookies-consent label { display: inline; }
+
+/* Formuláre pluginov (WPForms / Contact Form 7) v tmavom dizajne */
+.formular .wpforms-container, .formular .wpcf7 { margin: 0 !important; }
+.formular .wpforms-field-label, .formular .wpcf7 label { color: var(--text-2) !important; font-weight: 400 !important; font-size: 14px !important; }
+.formular .wpforms-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+.formular .wpforms-form textarea, .formular .wpforms-form select,
+.formular .wpcf7 input:not([type="submit"]):not([type="checkbox"]), .formular .wpcf7 textarea {
+    max-width: 100% !important; width: 100% !important; color: #fff !important; background: #040d19 !important;
+    border: 1px solid #36516d !important; border-radius: 0 !important; font-size: 16px !important;
+}
+.formular .wpforms-submit, .formular .wpcf7-submit {
+    width: 100%; padding: 13px 32px !important; color: var(--pozadie) !important; font-weight: 700 !important;
+    background: linear-gradient(135deg, #73ceff, #328bea) !important; border: 1px solid var(--modra) !important; border-radius: 0 !important;
+}
+.formular .wpforms-field-description, .formular .wpforms-field-sublabel { color: var(--text-3) !important; }
+
+/* Recenzie z pluginu */
+.recenzie-plugin { margin-top: 10px; }
+.cesta-yoast { margin-bottom: 40px; font-size: 14px; color: #8ca4bd; }
+.cesta-yoast a { color: #8bd0ff; }
