@@ -20,7 +20,7 @@ $telefon = bn_moznost( 'bn_telefon' );
 				<h2 id="pat-odkazy"><?php esc_html_e( 'Užitočné odkazy', 'blueneptun' ); ?></h2>
 				<?php
 				if ( has_nav_menu( 'paticka' ) ) {
-					wp_nav_menu( array( 'theme_location' => 'paticka', 'container' => false, 'depth' => 1 ) );
+					wp_nav_menu( array( 'theme_location' => 'paticka', 'container' => false, 'depth' => 1, 'menu_class' => 'paticka-menu' ) );
 				} else {
 					?>
 					<ul>

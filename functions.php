@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BN_VERZIA', '1.0.1' );
+define( 'BN_VERZIA', '1.0.2' );
 
 require_once get_template_directory() . '/inc/instalacia.php';
 
