@@ -28,6 +28,8 @@
 .bn-obsah h3 { margin-top: 30px; font-size: 22px; color: var(--modra); }
 .bn-obsah a { color: var(--modra); text-decoration: underline; text-underline-offset: 3px; }
 .bn-obsah a.tlacidlo, .bn-obsah .wp-block-button__link { text-decoration: none; }
+.bn-obsah a.tlacidlo { color: var(--pozadie); }
+.bn-obsah a.tlacidlo:hover, .bn-obsah a.tlacidlo:focus-visible { color: #fff; }
 .bn-obsah ul, .bn-obsah ol { padding-left: 24px; }
 .bn-obsah li + li { margin-top: 6px; }
 .bn-obsah img { height: auto; }
